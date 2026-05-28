@@ -1,0 +1,906 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Oberst Strength | Premium Gym in Gurugram</title>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ICONS -->
+  <script src="https://kit.fontawesome.com/a2d9d6a64f.js" crossorigin="anonymous"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0B0B0B;
+      color:#F5F5F5;
+      font-family:'Inter',sans-serif;
+      overflow-x:hidden;
+    }
+
+    :root{
+      --primary:#FF5A1F;
+      --secondary:#FF7B00;
+      --dark:#0B0B0B;
+      --card:#141414;
+      --card2:#1C1C1C;
+      --text:#F5F5F5;
+      --muted:#A0A0A0;
+      --border:rgba(255,255,255,0.08);
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      z-index:999;
+      padding:20px 7%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      backdrop-filter:blur(10px);
+      background:rgba(0,0,0,0.45);
+      border-bottom:1px solid var(--border);
+    }
+
+    .logo{
+      font-size:42px;
+      font-family:'Bebas Neue',sans-serif;
+      letter-spacing:2px;
+    }
+
+    .logo span{
+      color:var(--primary);
+    }
+
+    nav ul{
+      display:flex;
+      gap:35px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:var(--primary);
+    }
+
+    .nav-btn{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      padding:14px 28px;
+      border-radius:12px;
+      text-decoration:none;
+      color:white;
+      font-weight:700;
+      transition:0.3s;
+    }
+
+    .nav-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 30px rgba(255,90,31,0.3);
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:150px 7% 100px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:600px;
+      height:600px;
+      background:rgba(255,90,31,0.15);
+      filter:blur(120px);
+      right:-100px;
+      top:-100px;
+      z-index:-1;
+    }
+
+    .hero-left{
+      max-width:650px;
+    }
+
+    .hero-left h1{
+      font-size:110px;
+      line-height:0.9;
+      font-family:'Bebas Neue',sans-serif;
+      letter-spacing:3px;
+      margin-bottom:25px;
+    }
+
+    .hero-left h1 span{
+      color:var(--primary);
+    }
+
+    .hero-left p{
+      font-size:20px;
+      line-height:1.8;
+      color:var(--muted);
+      margin-bottom:40px;
+      max-width:600px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:white;
+      padding:18px 35px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:700;
+      transition:0.3s;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-4px);
+      box-shadow:0 15px 40px rgba(255,90,31,0.3);
+    }
+
+    .btn-secondary{
+      border:1px solid rgba(255,255,255,0.2);
+      color:white;
+      padding:18px 35px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:700;
+      transition:0.3s;
+    }
+
+    .btn-secondary:hover{
+      background:white;
+      color:black;
+    }
+
+    .hero-right img{
+      width:550px;
+      border-radius:30px;
+      object-fit:cover;
+      box-shadow:0 25px 60px rgba(0,0,0,0.5);
+    }
+
+    /* TRUST BAR */
+
+    .trust-bar{
+      padding:35px 7%;
+      background:#101010;
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+    }
+
+    .trust-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:20px;
+    }
+
+    .trust-item{
+      text-align:center;
+    }
+
+    .trust-item h2{
+      color:var(--primary);
+      font-size:38px;
+      margin-bottom:10px;
+    }
+
+    .trust-item p{
+      color:var(--muted);
+    }
+
+    /* SECTIONS */
+
+    section{
+      padding:110px 7%;
+    }
+
+    .section-title{
+      font-size:70px;
+      font-family:'Bebas Neue',sans-serif;
+      letter-spacing:2px;
+      margin-bottom:20px;
+    }
+
+    .section-title span{
+      color:var(--primary);
+    }
+
+    .section-sub{
+      color:var(--muted);
+      max-width:700px;
+      line-height:1.8;
+      margin-bottom:60px;
+      font-size:18px;
+    }
+
+    /* PROGRAMS */
+
+    .program-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .program-card{
+      background:var(--card);
+      padding:40px;
+      border-radius:24px;
+      transition:0.4s;
+      border:1px solid var(--border);
+    }
+
+    .program-card:hover{
+      transform:translateY(-10px);
+      border-color:var(--primary);
+      box-shadow:0 20px 50px rgba(255,90,31,0.15);
+    }
+
+    .program-card i{
+      font-size:45px;
+      color:var(--primary);
+      margin-bottom:25px;
+    }
+
+    .program-card h3{
+      font-size:28px;
+      margin-bottom:15px;
+    }
+
+    .program-card p{
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    /* TRANSFORMATION */
+
+    .transform{
+      background:#101010;
+      border-radius:35px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+      padding:60px;
+    }
+
+    .transform img{
+      width:100%;
+      border-radius:25px;
+    }
+
+    .transform-content h2{
+      font-size:65px;
+      font-family:'Bebas Neue',sans-serif;
+      margin-bottom:25px;
+      line-height:1;
+    }
+
+    .transform-content h2 span{
+      color:var(--primary);
+    }
+
+    .stats{
+      display:flex;
+      gap:25px;
+      flex-wrap:wrap;
+      margin-top:35px;
+    }
+
+    .stat{
+      background:var(--card);
+      padding:25px;
+      border-radius:18px;
+      min-width:150px;
+    }
+
+    .stat h3{
+      font-size:38px;
+      color:var(--primary);
+      margin-bottom:8px;
+    }
+
+    .stat p{
+      color:var(--muted);
+    }
+
+    /* MEMBERSHIP */
+
+    .pricing-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .price-card{
+      background:var(--card);
+      padding:45px;
+      border-radius:28px;
+      border:1px solid var(--border);
+      transition:0.4s;
+      position:relative;
+    }
+
+    .price-card:hover{
+      transform:translateY(-8px);
+      border-color:var(--primary);
+    }
+
+    .price-card.active{
+      border:2px solid var(--primary);
+      transform:scale(1.03);
+    }
+
+    .price-card h3{
+      font-size:34px;
+      margin-bottom:15px;
+    }
+
+    .price{
+      font-size:55px;
+      font-weight:800;
+      margin-bottom:25px;
+      color:var(--primary);
+    }
+
+    .price-card ul{
+      list-style:none;
+      margin-bottom:35px;
+    }
+
+    .price-card ul li{
+      margin-bottom:16px;
+      color:var(--muted);
+    }
+
+    /* TESTIMONIALS */
+
+    .review-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .review-card{
+      background:var(--card);
+      padding:40px;
+      border-radius:24px;
+      border:1px solid var(--border);
+    }
+
+    .stars{
+      color:gold;
+      margin-bottom:20px;
+    }
+
+    .review-card p{
+      line-height:1.9;
+      color:#d0d0d0;
+      margin-bottom:25px;
+    }
+
+    .review-card h4{
+      color:var(--primary);
+    }
+
+    /* CONTACT */
+
+    .contact-box{
+      background:linear-gradient(135deg,#111,#1a1a1a);
+      padding:70px;
+      border-radius:35px;
+      border:1px solid var(--border);
+      text-align:center;
+    }
+
+    .contact-box h2{
+      font-size:75px;
+      font-family:'Bebas Neue',sans-serif;
+      margin-bottom:20px;
+    }
+
+    .contact-box p{
+      color:var(--muted);
+      font-size:18px;
+      line-height:2;
+      margin-bottom:30px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:40px 7%;
+      border-top:1px solid var(--border);
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    footer p{
+      color:var(--muted);
+    }
+
+    /* WHATSAPP */
+
+    .whatsapp{
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      width:70px;
+      height:70px;
+      border-radius:50%;
+      background:#25D366;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-size:34px;
+      text-decoration:none;
+      box-shadow:0 15px 35px rgba(0,0,0,0.4);
+      z-index:999;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1000px){
+
+      .hero{
+        flex-direction:column;
+        gap:60px;
+      }
+
+      .hero-left h1{
+        font-size:75px;
+      }
+
+      .hero-right img{
+        width:100%;
+      }
+
+      .transform{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:768px){
+
+      nav ul{
+        display:none;
+      }
+
+      .hero-left h1{
+        font-size:58px;
+      }
+
+      .section-title{
+        font-size:48px;
+      }
+
+      .contact-box h2{
+        font-size:48px;
+      }
+
+      .hero{
+        padding-top:120px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">
+      OBERST <span>STRENGTH</span>
+    </div>
+
+    <ul>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#transform">Transformations</a></li>
+      <li><a href="#pricing">Memberships</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+    </ul>
+
+    <a href="tel:8796934761" class="nav-btn">
+      Join Now
+    </a>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-left">
+
+      <h1>
+        BUILD YOUR
+        <span>STRONGEST</span>
+        VERSION
+      </h1>
+
+      <p>
+        Premium 24/7 Gym & Fitness Centre in Gurugram with elite trainers,
+        transformation programs, strength training, pilates, personal training,
+        and functional fitness designed for real results.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#" class="btn-primary">
+          Start Transformation
+        </a>
+
+        <a href="#" class="btn-secondary">
+          Book Free Trial
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-right">
+
+      <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop" alt="Gym">
+
+    </div>
+
+  </section>
+
+  <!-- TRUST BAR -->
+
+  <div class="trust-bar">
+
+    <div class="trust-grid">
+
+      <div class="trust-item">
+        <h2>5.0★</h2>
+        <p>Google Rating</p>
+      </div>
+
+      <div class="trust-item">
+        <h2>36+</h2>
+        <p>Client Reviews</p>
+      </div>
+
+      <div class="trust-item">
+        <h2>24/7</h2>
+        <p>Gym Access</p>
+      </div>
+
+      <div class="trust-item">
+        <h2>Elite</h2>
+        <p>Certified Trainers</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- PROGRAMS -->
+
+  <section id="programs">
+
+    <h2 class="section-title">
+      OUR <span>PROGRAMS</span>
+    </h2>
+
+    <p class="section-sub">
+      Professional coaching programs built for fat loss,
+      body transformation, strength, endurance, and performance.
+    </p>
+
+    <div class="program-grid">
+
+      <div class="program-card">
+        <i class="fas fa-fire"></i>
+        <h3>Weight Loss</h3>
+        <p>
+          Structured fat-loss programs with guided workouts,
+          cardio systems, and nutrition support.
+        </p>
+      </div>
+
+      <div class="program-card">
+        <i class="fas fa-dumbbell"></i>
+        <h3>Strength Training</h3>
+        <p>
+          Build power, muscle mass, and athletic performance
+          with expert-led strength systems.
+        </p>
+      </div>
+
+      <div class="program-card">
+        <i class="fas fa-user"></i>
+        <h3>Personal Training</h3>
+        <p>
+          One-on-one elite coaching designed around your goals,
+          body type, and transformation journey.
+        </p>
+      </div>
+
+      <div class="program-card">
+        <i class="fas fa-bolt"></i>
+        <h3>Functional Fitness</h3>
+        <p>
+          Improve mobility, endurance, balance, and movement
+          performance with functional workouts.
+        </p>
+      </div>
+
+      <div class="program-card">
+        <i class="fas fa-heart"></i>
+        <h3>Pilates Classes</h3>
+        <p>
+          Enhance flexibility, posture, core stability,
+          and recovery with guided Pilates training.
+        </p>
+      </div>
+
+      <div class="program-card">
+        <i class="fas fa-users"></i>
+        <h3>Group Fitness</h3>
+        <p>
+          High-energy sessions with community motivation,
+          challenges, and expert coaching.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TRANSFORMATION -->
+
+  <section id="transform">
+
+    <div class="transform">
+
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200&auto=format&fit=crop" alt="Transformation">
+
+      <div class="transform-content">
+
+        <h2>
+          REAL PEOPLE.
+          <span>REAL RESULTS.</span>
+        </h2>
+
+        <p class="section-sub">
+          Our transformation systems combine training,
+          nutrition, recovery, accountability, and performance tracking
+          to help clients achieve visible long-term results.
+        </p>
+
+        <div class="stats">
+
+          <div class="stat">
+            <h3>18kg</h3>
+            <p>Fat Loss</p>
+          </div>
+
+          <div class="stat">
+            <h3>12%</h3>
+            <p>Body Fat Reduced</p>
+          </div>
+
+          <div class="stat">
+            <h3>7kg</h3>
+            <p>Muscle Gain</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MEMBERSHIP -->
+
+  <section id="pricing">
+
+    <h2 class="section-title">
+      MEMBERSHIP <span>PLANS</span>
+    </h2>
+
+    <p class="section-sub">
+      Choose the membership that fits your transformation goals.
+    </p>
+
+    <div class="pricing-grid">
+
+      <div class="price-card">
+
+        <h3>BASIC</h3>
+
+        <div class="price">₹1999</div>
+
+        <ul>
+          <li>✔ Gym Access</li>
+          <li>✔ Cardio Zone</li>
+          <li>✔ Locker Access</li>
+          <li>✔ Community Support</li>
+        </ul>
+
+        <a href="#" class="btn-primary">
+          Join Now
+        </a>
+
+      </div>
+
+      <div class="price-card active">
+
+        <h3>ELITE</h3>
+
+        <div class="price">₹4999</div>
+
+        <ul>
+          <li>✔ Personal Trainer</li>
+          <li>✔ Workout Plans</li>
+          <li>✔ Diet Guidance</li>
+          <li>✔ Progress Tracking</li>
+        </ul>
+
+        <a href="#" class="btn-primary">
+          Get Started
+        </a>
+
+      </div>
+
+      <div class="price-card">
+
+        <h3>TRANSFORMATION</h3>
+
+        <div class="price">₹8999</div>
+
+        <ul>
+          <li>✔ Full Transformation Plan</li>
+          <li>✔ Nutrition Coaching</li>
+          <li>✔ 1-on-1 Mentorship</li>
+          <li>✔ Weekly Monitoring</li>
+        </ul>
+
+        <a href="#" class="btn-primary">
+          Transform Now
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- REVIEWS -->
+
+  <section id="reviews">
+
+    <h2 class="section-title">
+      CLIENT <span>REVIEWS</span>
+    </h2>
+
+    <p class="section-sub">
+      Trusted by fitness enthusiasts across Gurugram.
+    </p>
+
+    <div class="review-grid">
+
+      <div class="review-card">
+
+        <div class="stars">★★★★★</div>
+
+        <p>
+          “The atmosphere is super motivating and not overcrowded like typical gyms.”
+        </p>
+
+        <h4>— Kirti Singh</h4>
+
+      </div>
+
+      <div class="review-card">
+
+        <div class="stars">★★★★★</div>
+
+        <p>
+          “Amazing and great trainers in the mix just makes this place a perfect gym.”
+        </p>
+
+        <h4>— Shantanu Srivastava</h4>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section>
+
+    <div class="contact-box">
+
+      <h2>START YOUR FITNESS JOURNEY</h2>
+
+      <p>
+        C-2774, Block C, Sushant Lok Phase I, Sector 43,
+        Gurugram, Haryana 122009
+      </p>
+
+      <p>
+        Open 24 Hours • +91 87969 34761
+      </p>
+
+      <a href="tel:8796934761" class="btn-primary">
+        Contact Now
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      © 2026 Oberst Strength. All Rights Reserved.
+    </p>
+
+    <p>
+      Designed for Elite Fitness Experiences.
+    </p>
+
+  </footer>
+
+  <!-- WHATSAPP -->
+
+  <a
+    href="https://wa.me/918796934761"
+    class="whatsapp"
+    target="_blank">
+
+    <i class="fab fa-whatsapp"></i>
+
+  </a>
+
+</body>
+</html>
+```
